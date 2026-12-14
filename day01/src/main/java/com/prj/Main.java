@@ -15,6 +15,7 @@ public class Main {
         managerMap.add(new Student("SV02", "Tran Thi Binh", 4.5));
         managerMap.add(new Student("SV03", "Tran Nguyen Khanh", 5.5));
         managerMap.printAllStudents();
+        System.out.println(managerMap.filterStudentsByScore(5.0));
         System.out.println(managerMap.removeStudent("SV04"));
         System.out.println(managerMap.getStudentsByName("Tran"));
     }

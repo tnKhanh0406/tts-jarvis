@@ -3,6 +3,7 @@ package com.prj;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class StudentManagerMap {
     private final HashMap<String, Student> students = new HashMap<>();
@@ -34,5 +35,9 @@ public class StudentManagerMap {
         for (Student student : this.students.values()) {
             System.out.println(student);
         }
+    }
+
+    public List<Student> filterStudentsByScore(double threshold) {
+        return this.students.values().stream().filter(student -> student.getScore() > threshold).collect(Collectors.toList());
     }
 }
