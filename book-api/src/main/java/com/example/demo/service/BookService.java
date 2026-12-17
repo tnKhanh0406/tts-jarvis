@@ -39,7 +39,11 @@ public class BookService {
     }
 
     public Book findById(Long id) {
-        return bookRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("Book with id " + id + " not found"));
+        Book book = bookRepository.findById(id).orElse(null);
+        if (book == null) {
+            throw new EntityNotFoundException("Book not found with id: " + id);
+        }
+        return book;
     }
 
     public Book updateBook(Long id, BookDTO bookDTO) {

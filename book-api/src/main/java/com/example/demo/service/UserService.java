@@ -31,8 +31,11 @@ public class UserService {
     }
 
     public User findById(Long id) {
-        return userRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("User with id " + id + " not found"));
+        User user = userRepository.findById(id).orElse(null);
+        if (user == null) {
+            throw new EntityNotFoundException("User not found with id: " + id);
+        }
+        return user;
     }
 
     public User createUser(UserDTO userDTO) {
